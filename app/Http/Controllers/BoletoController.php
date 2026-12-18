@@ -13,9 +13,10 @@ class BoletoController extends Controller
     public function index()
     {
         //
-        //ver todos los boletos
+        // ver todos los boletos
         $boletos = Boleto::all();
-        return response()->json($boletos); 
+
+        return response()->json($boletos);
     }
 
     /**
@@ -23,9 +24,8 @@ class BoletoController extends Controller
      */
     public function create()
     {
-        //crear un boleto
+        // crear un boleto
         return view('boletos.create');
-
 
     }
 
@@ -34,7 +34,7 @@ class BoletoController extends Controller
      */
     public function store(Request $request)
     {
-        //validar los datos del boleto
+        // validar los datos del boleto
         $request->validate([
             'codigo_boleto' => 'required|unique:boletos,codigo_boleto',
             'pasajero' => 'required|string|max:255',
@@ -44,7 +44,7 @@ class BoletoController extends Controller
             'precio' => 'required|numeric|min:0',
         ]);
 
-        //crear el boleto
+        // crear el boleto
         $boleto = Boleto::create($request->all());
 
         return response()->json($boleto, 201);

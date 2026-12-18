@@ -15,7 +15,7 @@ class Boleto extends Model
         'precio',
         'estado',
     ];
-    
+
     protected function casts(): array
     {
         return [
@@ -23,6 +23,4 @@ class Boleto extends Model
             'precio' => 'decimal:2',
         ];
     }
-
-
 }
