@@ -18,7 +18,6 @@ class BoletoController extends Controller
 
         return response()->json($boletos);
     }
-
     /**
      * Show the form for creating a new resource.
      */
@@ -43,13 +42,10 @@ class BoletoController extends Controller
             'fecha_viaje' => 'required|date',
             'precio' => 'required|numeric|min:0',
         ]);
-
         // crear el boleto
         $boleto = Boleto::create($request->all());
-
         return response()->json($boleto, 201);
     }
-
     /**
      * Display the specified resource.
      */
@@ -57,7 +53,6 @@ class BoletoController extends Controller
     {
         //
     }
-
     /**
      * Show the form for editing the specified resource.
      */
@@ -65,7 +60,6 @@ class BoletoController extends Controller
     {
         //
     }
-
     /**
      * Update the specified resource in storage.
      */
@@ -73,7 +67,6 @@ class BoletoController extends Controller
     {
         //
     }
-
     /**
      * Remove the specified resource from storage.
      */
