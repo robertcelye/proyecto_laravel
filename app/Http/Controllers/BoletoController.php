@@ -15,7 +15,6 @@ class BoletoController extends Controller
         //
         // ver todos los boletos
         $boletos = Boleto::all();
-
         return response()->json($boletos);
     }
     /**
@@ -25,9 +24,7 @@ class BoletoController extends Controller
     {
         // crear un boleto
         return view('boletos.create');
-
     }
-
     /**
      * Store a newly created resource in storage.
      */
